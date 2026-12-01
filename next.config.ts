@@ -1,11 +1,18 @@
-import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  reactCompiler: true,
+const withMDX = createMDX({
+  extension: /\.mdx?$/,
+});
+
+const nextConfig = {
+  pageExtensions: [
+    "js",
+    "jsx",
+    "ts",
+    "tsx",
+    "md",
+    "mdx",
+  ],
 };
 
-export default nextConfig;
+export default withMDX(nextConfig);
