@@ -1,28 +1,37 @@
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
-
-import { ReactNode } from "react";
-import StructuredData from "@/components/schema/StructuredData";
+import JsonLd from "@/components/schema/JsonLd";
+import Header from "@/components/layout/Header/Header";
+import Footer from "@/components/layout/Footer/Footer";
 import { organizationSchema } from "@/lib/schema/organization";
-import { createMetadata } from "@/lib/seo/metadata";
+import { SITE_URL } from "@/lib/schema/identity";
 
-export const metadata =
-  createMetadata();
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
-type Props = {
-  children: ReactNode;
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "Felix Isaack | Affordable Full-Stack Software Engineer for Hire",
+  description:
+    "Affordable full-stack software engineer building web apps, mobile apps, business systems and websites for clients worldwide. Fixed quotes, remote delivery.",
+  applicationName: "Felix Isaack",
+  authors: [{ name: "Felix Isaack", url: SITE_URL }],
+  creator: "Felix Isaack",
+  openGraph: { type: "website", siteName: "Felix Isaack", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Props) {
+export const viewport: Viewport = { themeColor: "#4f46e5" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
-        <StructuredData
-          data={organizationSchema}
-        />
-
-        {children}
+      <body className={inter.className}>
+        <JsonLd data={organizationSchema} />
+        <Header />
+        <div id="content" tabIndex={-1} style={{ outline: "none" }}>{children}</div>
+        <Footer />
       </body>
     </html>
   );

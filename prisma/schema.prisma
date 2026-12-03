@@ -7,17 +7,16 @@ datasource db {
 }
 
 model Lead {
-  id          String   @id @default(cuid())
-  name        String
-  email       String
-  company     String?
-  phone       String?
-  service     String?
-  budget      String?
-  message     String
-  createdAt   DateTime @default(now())
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String
+  email     String
+  topic     String
+  budget    String
+  message   String
+  status    String   @default("NEW")
 
-  @@index([email])
+  @@index([createdAt])
 }
 
 model BlogPost {

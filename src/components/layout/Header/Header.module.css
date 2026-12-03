@@ -1,0 +1,153 @@
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--color-primary, #4f46e5);
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip:focus {
+  left: 8px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--color-bg, #fff) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
+}
+
+.bar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .bar {
+    padding: 0 24px;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-text, #0f172a);
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-primary, #4f46e5);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--color-muted, #475569);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.link:hover,
+.link[aria-current="page"] {
+  color: var(--color-text, #0f172a);
+  background: var(--color-surface, #f1f5f9);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  margin-left: 8px;
+  border-radius: 12px;
+  background: var(--color-primary, #4f46e5);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text, #0f172a);
+  cursor: pointer;
+}
+
+.mobilePanel {
+  display: grid;
+  gap: 4px;
+  padding: 8px 16px 16px;
+  border-top: 1px solid var(--color-border, #e2e8f0);
+  background: var(--color-bg, #fff);
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+}
+
+.mobilePanel .link {
+  min-height: 48px;
+  font-size: 1.05rem;
+}
+
+.mobileCta {
+  margin: 8px 0 0;
+  min-height: 48px;
+}
+
+.link:focus-visible,
+.cta:focus-visible,
+.menuBtn:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid var(--color-primary, #4f46e5);
+  outline-offset: 2px;
+}
+
+@media (min-width: 960px) {
+  .desktopNav {
+    display: flex;
+  }
+
+  .menuBtn,
+  .mobilePanel {
+    display: none;
+  }
+}

@@ -1,0 +1,102 @@
+.footer {
+  border-top: 1px solid var(--color-border, #e2e8f0);
+  background: var(--color-surface, #f8fafc);
+  color: var(--color-text, #0f172a);
+}
+
+.inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 16px 24px;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.brand {
+  grid-column: 1 / -1;
+}
+
+.brand p {
+  max-width: 38ch;
+  margin: 8px 0 12px;
+  line-height: 1.6;
+  color: var(--color-muted, #475569);
+}
+
+.contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.col h2 {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted, #475569);
+}
+
+.col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.col a:hover {
+  text-decoration: underline;
+}
+
+.footer a:focus-visible {
+  outline: 3px solid var(--color-primary, #4f46e5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* extra bottom space so the fixed mobile CTA never covers the last line */
+.legal {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 16px calc(24px + 76px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-border, #e2e8f0);
+  font-size: 0.85rem;
+  color: var(--color-muted, #475569);
+}
+
+@media (min-width: 768px) {
+  .legal {
+    padding: 16px 24px 24px;
+  }
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    padding: 56px 24px 32px;
+  }
+
+  .brand {
+    grid-column: auto;
+  }
+}
