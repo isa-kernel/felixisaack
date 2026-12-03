@@ -1,7 +1,7 @@
 import { LAST_UPDATED, type Solution } from "./solutions";
 
 // If your site-config.ts already exports a URL, import it here instead.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://felixisaack.com").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://felixisaack.saane.online").replace(/\/$/, "");
 export const PERSON = { name: "Felix Isaack", jobTitle: "Software Engineer" };
 
 const provider = {

@@ -6,9 +6,9 @@ export const siteConfig = {
   description:
     "Custom software development for startups and businesses. Web applications, mobile applications, desktop applications, ERP, CRM, POS, HR and business automation systems.",
 
-  url: "https://felixisaack.com",
+  url: "https://felixisaack.saane.online/",
 
-  email: "hello@felixisaack.com",
+  email: "felixisaack03@gmail.com",
 
   linkedin:
     "https://linkedin.com/in/felixisaack",
