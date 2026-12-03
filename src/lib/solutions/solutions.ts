@@ -1,3 +1,5 @@
+import { softenPrices } from "@/lib/pricing";
+
 export type Faq = { question: string; answer: string };
 export type Feature = { title: string; description: string };
 export type IconName = "crm" | "erp" | "hr" | "inventory" | "pos" | "cart" | "car" | "church" | "restaurant";
@@ -267,9 +269,9 @@ const RAW: Raw[] = [
     stack: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
     timeline: "3 to 6 weeks",
     startingPrice: 800,
-    demo: { url: "", image: "", alt: "Screenshot of an e-commerce website built by Felix Isaack" },
+    demo: { url: "", image: "https://res.cloudinary.com/dqipsfxkh/image/upload/f_auto,q_auto,c_limit,w_1600/v1796288120/felixisaack/qauwaesymfhw9wvizwza.png", alt: "Screenshot of an e-commerce website built by Felix Isaack" },
     preview: {
-      url: "yourstore.com/shop",
+      url: "balconliquor.isakernel.com",
       stats: [
         { label: "Orders today", value: "37" },
         { label: "Cart conversion", value: "3.4%" },
@@ -306,9 +308,9 @@ const RAW: Raw[] = [
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Cloudinary"],
     timeline: "3 to 6 weeks",
     startingPrice: 900,
-    demo: { url: "", image: "", alt: "Screenshot of a car dealer website built by Felix Isaack" },
+    demo: { url: "", image: "https://res.cloudinary.com/dqipsfxkh/image/upload/f_auto,q_auto,c_limit,w_1600/v1796288215/felixisaack/rjupm8nesru7zrqpqtc1.jpg", alt: "Screenshot of a car dealer website built by Felix Isaack" },
     preview: {
-      url: "yourdealer.com/inventory",
+      url: "bettercallisa.isakernel.com",
       stats: [
         { label: "Cars listed", value: "64" },
         { label: "Enquiries", value: "19" },
@@ -345,9 +347,9 @@ const RAW: Raw[] = [
     stack: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
     timeline: "2 to 4 weeks",
     startingPrice: 500,
-    demo: { url: "https://ackststephenkarunga.vercel.app/", image: "", alt: "Screenshot of a church website built by Felix Isaack" },
+    demo: { url: "", image: "https://res.cloudinary.com/dqipsfxkh/image/upload/f_auto,q_auto,c_limit,w_1600/v1796288765/felixisaack/d1sxaya4m0xyuojm4iob.png", alt: "Screenshot of a church website built by Felix Isaack" },
     preview: {
-      url: "yourchurch.org/sermons",
+      url: "https://ackststephenkarunga.vercel.app/",
       stats: [
         { label: "Sermons", value: "148" },
         { label: "Events", value: "6" },
@@ -384,9 +386,9 @@ const RAW: Raw[] = [
     stack: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
     timeline: "2 to 4 weeks",
     startingPrice: 500,
-    demo: { url: "https://maisonoir.vercel.app", image: "", alt: "Screenshot of a restaurant website built by Felix Isaack" },
+    demo: { url: "", image: "https://res.cloudinary.com/dqipsfxkh/image/upload/f_auto,q_auto,c_limit,w_1600/v1796288731/felixisaack/v1xx3qugqz1umgaxmovu.png", alt: "Screenshot of a restaurant website built by Felix Isaack" },
     preview: {
-      url: "yourrestaurant.com/menu",
+      url: "https://maisonoir.vercel.app",
       stats: [
         { label: "Orders today", value: "58" },
         { label: "Bookings", value: "14" },
@@ -406,14 +408,11 @@ const RAW: Raw[] = [
 
 export const formatUSD = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-export const SOLUTIONS: Solution[] = RAW.map(({ definition, delivers, ...s }) => {
-  const price = formatUSD(s.startingPrice);
-  return {
-    ...s,
-    answer: `${definition} Felix Isaack builds ${delivers}, typically in ${s.timeline}, starting from ${price}.`,
-    faqs: s.faqs.map((f) => ({ ...f, answer: f.answer.replace("{price}", price) })),
-  };
-});
+export const SOLUTIONS: Solution[] = RAW.map(({ definition, delivers, ...s }) => ({
+  ...s,
+  answer: `${definition} Felix Isaack builds ${delivers}, with an affordable fixed quote tailored to your budget.`,
+  faqs: s.faqs.map((f) => ({ ...f, answer: softenPrices(f.answer) })),
+}));
 
 export const getSolution = (slug: string) => SOLUTIONS.find((s) => s.slug === slug);
 

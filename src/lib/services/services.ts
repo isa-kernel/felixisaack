@@ -1,4 +1,5 @@
-import { formatUSD, type Faq } from "@/lib/solutions/solutions";
+import type { Faq } from "@/lib/solutions/solutions";
+import { softenPrices } from "@/lib/pricing";
 
 export type ServiceIconName =
   | "web" | "mobile" | "desktop" | "mvp" | "consulting"
@@ -222,14 +223,11 @@ const RAW: Raw[] = [
   },
 ];
 
-export const SERVICES: Service[] = RAW.map(({ definition, delivers, ...s }) => {
-  const price = formatUSD(s.startingPrice);
-  return {
-    ...s,
-    answer: `${definition} Felix Isaack delivers ${delivers}, typically in ${s.timeline}, starting from ${price}.`,
-    faqs: s.faqs.map((f) => ({ ...f, answer: f.answer.replace("{price}", price) })),
-  };
-});
+export const SERVICES: Service[] = RAW.map(({ definition, delivers, ...s }) => ({
+  ...s,
+  answer: `${definition} Felix Isaack delivers ${delivers}, with an affordable fixed quote tailored to your budget.`,
+  faqs: s.faqs.map((f) => ({ ...f, answer: softenPrices(f.answer) })),
+}));
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 

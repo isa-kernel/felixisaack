@@ -1,4 +1,5 @@
-import { formatUSD, getSolution, type Faq } from "@/lib/solutions/solutions";
+
+import type { Faq } from "@/lib/solutions/solutions";
 import { readingMinutes } from "./utils";
 
 export type Block =
@@ -21,8 +22,6 @@ export type Post = {
   blocks: Block[];
   faqs: Faq[];
 };
-
-const price = (slug: string) => formatUSD(getSolution(slug)?.startingPrice ?? 0);
 
 export const POSTS: Post[] = [
   {
@@ -60,17 +59,17 @@ export const POSTS: Post[] = [
       { type: "h2", text: "How do the costs compare?" },
       {
         type: "table", head: ["", "HubSpot or Salesforce", "Custom CRM"], rows: [
-          ["Upfront cost", "Low or free", `From ${price("crm-software")}`],
+          ["Upfront cost", "Low or free", "Custom quote, scoped to your budget"],
           ["Ongoing cost", "Per user, every month", "Hosting and optional support"],
           ["Fit to your process", "Configured within limits", "Built exactly for you"],
           ["Data ownership", "Vendor platform", "You own it"],
-          ["Time to start", "Same day", "4 to 8 weeks"],
+          ["Time to start", "Same day", "Planned with you in the quote"],
         ]
       },
       { type: "callout", text: "Rule of thumb: start with an off-the-shelf CRM if you are testing a sales process. Move to a custom CRM once the process is proven and subscriptions or workarounds start costing more than a build." },
     ],
     faqs: [
-      { question: "How much does a custom CRM cost?", answer: `A focused custom CRM from Felix Isaack starts from ${price("crm-software")}, with a fixed quote after a discovery call.` },
+      { question: "How much does a custom CRM cost?", answer: "A custom CRM from Felix Isaack is priced to fit your budget and scope, with a fixed quote in writing after a discovery call." },
       { question: "Can I move my data from HubSpot to a custom CRM?", answer: "Yes. Contacts, companies and deals can usually be exported as CSV and imported into a custom CRM during the build." },
     ],
   },
@@ -79,7 +78,7 @@ export const POSTS: Post[] = [
     title: "How Much Does a Custom POS System Cost?",
     description:
       "What drives the price of a custom point of sale system, how it compares with subscription POS software, and questions to ask before you hire.",
-    quickAnswer: `A custom POS system from Felix Isaack starts from ${price("point-of-sale-software")} for a single outlet. The price rises with extra outlets, offline mode, payment integrations such as M-Pesa and cards, hardware like printers and scanners, and a link to inventory.`,
+    quickAnswer: "A custom POS system from Felix Isaack is quoted to fit your budget, starting with a single outlet. The price rises with extra outlets, offline mode, payment integrations such as M-Pesa and cards, hardware like printers and scanners, and a link to inventory.",
     category: "POS",
     solution: "point-of-sale-software",
     published: "2026-12-03",
@@ -142,7 +141,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "How can volunteers update the site without coding?" },
       { type: "p", text: "A simple admin lets volunteers add sermons, events and announcements in a form. This keeps information current without needing a developer for every change." },
       { type: "h2", text: "How much does a church website cost?" },
-      { type: "p", text: `A church website from Felix Isaack starts from ${price("church-website")} and includes service times, sermons, events and a volunteer-friendly admin. Online giving and livestream pages are scoped in your fixed quote.` },
+      { type: "p", text: "A church website from Felix Isaack is quoted to fit your budget and includes service times, sermons, events and a volunteer-friendly admin. Online giving and livestream pages are scoped in your fixed quote." },
     ],
     faqs: [
       { question: "Can a church website take online giving?", answer: "Yes. Secure giving supports one-time and recurring gifts by card and mobile money." },
@@ -174,7 +173,7 @@ export const POSTS: Post[] = [
         ]
       },
       { type: "h2", text: "How much does a restaurant website cost?" },
-      { type: "p", text: `A restaurant website from Felix Isaack starts from ${price("restaurant-website")} for menu, hours and reservations. Online ordering and payments add to the scope and are included in your fixed quote.` },
+      { type: "p", text: "A restaurant website from Felix Isaack is quoted to fit your budget for menu, hours and reservations. Online ordering and payments add to the scope and are included in your fixed quote." },
       { type: "callout", text: "Start by moving your regulars to direct orders with a small discount on your own site. That is where the commission savings add up." },
     ],
     faqs: [

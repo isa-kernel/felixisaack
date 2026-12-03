@@ -41,7 +41,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Admin to add cars and mark them sold",
     ],
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Cloudinary"],
-    demo: { url: "", image: "", alt: "Car dealer demo website showing filterable vehicle inventory" },
+    demo: { url: "", image: "https://res.cloudinary.com/dqipsfxkh/image/upload/f_auto,q_auto,c_limit,w_1600/v1796288215/felixisaack/rjupm8nesru7zrqpqtc1.jpg", alt: "Car dealer demo website showing filterable vehicle inventory" },
     metrics: [],
   },
   {
@@ -69,7 +69,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Local business and menu structured data",
     ],
     stack: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
-    demo: { url: "", image: "", alt: "Restaurant demo website showing a mobile menu and ordering buttons" },
+    demo: { url: "", image: "https://res.cloudinary.com/dqipsfxkh/image/upload/f_auto,q_auto,c_limit,w_1600/v1796288731/felixisaack/v1xx3qugqz1umgaxmovu.png", alt: "Restaurant demo website showing a mobile menu and ordering buttons" },
     metrics: [],
   },
   {
@@ -97,7 +97,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Online giving page",
     ],
     stack: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
-    demo: { url: "", image: "", alt: "Church demo website showing service times and a sermon library" },
+    demo: { url: "", image: "https://res.cloudinary.com/dqipsfxkh/image/upload/f_auto,q_auto,c_limit,w_1600/v1796288765/felixisaack/d1sxaya4m0xyuojm4iob.png", alt: "Church demo website showing service times and a sermon library" },
     metrics: [],
   },
   {
@@ -125,7 +125,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Live sales dashboard",
     ],
     stack: ["Next.js", "PWA", "TypeScript", "PostgreSQL"],
-    demo: { url: "", image: "", alt: "POS demo showing a checkout screen and live stock levels" },
+    demo: { url: "", image: "https://res.cloudinary.com/dqipsfxkh/image/upload/f_auto,q_auto,c_limit,w_1600/v1796288922/felixisaack/onzfic4giecslnbbksxy.jpg", alt: "POS demo showing a checkout screen and live stock levels" },
     metrics: [],
   },
 ];

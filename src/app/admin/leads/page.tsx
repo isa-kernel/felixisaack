@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { prisma } from "@/lib/database/prisma";
-import { isAdmin, login, logout } from "@/lib/admin/auth";
+import { isAdmin } from "@/lib/admin/auth";
+import AdminNav from "@/components/admin/AdminNav";
+import { loginAction } from "../actions";
 import styles from "./leads.module.css";
 
 export const metadata: Metadata = { title: "Leads", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 const STATUSES = ["NEW", "CONTACTED", "WON", "LOST"] as const;
-
-async function loginAction(fd: FormData) {
-  "use server";
-  const ok = await login(String(fd.get("password") ?? ""));
-  redirect(ok ? "/admin/leads" : "/admin/leads?error=1");
-}
-
-async function logoutAction() {
-  "use server";
-  await logout();
-  redirect("/admin/leads");
-}
 
 async function statusAction(fd: FormData) {
   "use server";
@@ -41,7 +30,7 @@ export default async function LeadsPage({ searchParams }: Props) {
     return (
       <main className={styles.page}>
         <form action={loginAction} className={styles.login}>
-          <h1>Leads</h1>
+          <h1>Admin</h1>
           <label htmlFor="password">Password</label>
           <input id="password" name="password" type="password" required autoComplete="current-password" />
           {error && <p className={styles.err} role="alert">Wrong password.</p>}
@@ -65,10 +54,10 @@ export default async function LeadsPage({ searchParams }: Props) {
 
   return (
     <main className={styles.page}>
+      <AdminNav current="leads" />
       <div className={styles.wrap}>
         <header className={styles.head}>
           <h1>Leads ({total})</h1>
-          <form action={logoutAction}><button type="submit" className={styles.ghost}>Sign out</button></form>
         </header>
 
         <nav className={styles.tabs} aria-label="Filter leads">
@@ -83,31 +72,40 @@ export default async function LeadsPage({ searchParams }: Props) {
         {leads.length === 0 && <p className={styles.empty}>No leads here yet.</p>}
 
         <ul className={styles.list}>
-          {leads.map((l) => (
-            <li key={l.id} className={styles.card}>
-              <div className={styles.top}>
-                <strong>{l.name}</strong>
-                <span className={`${styles.pill} ${styles[l.status] ?? ""}`}>{l.status}</span>
-              </div>
-              <p className={styles.meta}>
-                <time dateTime={l.createdAt.toISOString()}>
-                  {l.createdAt.toLocaleString("en-GB", { timeZone: "Africa/Nairobi", dateStyle: "medium", timeStyle: "short" })}
-                </time>{" "}
-                · {l.topic} · {l.budget}
-              </p>
-              <p className={styles.msg}>{l.message}</p>
-              <div className={styles.actions}>
-                <a href={`mailto:${l.email}?subject=${encodeURIComponent("Re: your project enquiry")}`}>{l.email}</a>
-                <form action={statusAction}>
-                  <input type="hidden" name="id" value={l.id} />
-                  <select name="status" defaultValue={l.status} aria-label={`Status for ${l.name}`}>
-                    {STATUSES.map((s) => <option key={s}>{s}</option>)}
-                  </select>
-                  <button type="submit">Save</button>
-                </form>
-              </div>
-            </li>
-          ))}
+          {leads.map((l) => {
+            const digits = l.phone.replace(/\D/g, "").replace(/^00/, "");
+            return (
+              <li key={l.id} className={styles.card}>
+                <div className={styles.top}>
+                  <strong>{l.name}</strong>
+                  <span className={`${styles.pill} ${styles[l.status] ?? ""}`}>{l.status}</span>
+                </div>
+                <p className={styles.meta}>
+                  <time dateTime={l.createdAt.toISOString()}>
+                    {l.createdAt.toLocaleString("en-GB", { timeZone: "Africa/Nairobi", dateStyle: "medium", timeStyle: "short" })}
+                  </time>{" "}
+                  · {l.topic} · {l.budget}
+                </p>
+                {digits && (
+                  <p className={styles.phone}>
+                    <a href={`tel:+${digits}`}>{l.phone}</a> ·{" "}
+                    <a href={`https://wa.me/${digits}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                  </p>
+                )}
+                <p className={styles.msg}>{l.message}</p>
+                <div className={styles.actions}>
+                  <a href={`mailto:${l.email}?subject=${encodeURIComponent("Re: your project enquiry")}`}>{l.email}</a>
+                  <form action={statusAction}>
+                    <input type="hidden" name="id" value={l.id} />
+                    <select name="status" defaultValue={l.status} aria-label={`Status for ${l.name}`}>
+                      {STATUSES.map((s) => <option key={s}>{s}</option>)}
+                    </select>
+                    <button type="submit">Save</button>
+                  </form>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </main>

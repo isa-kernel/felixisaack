@@ -1,0 +1,80 @@
+/* Mobile: sits above the sticky quote bar. Desktop: bottom-right corner. */
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 999px;
+  background: #128c4a;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(18, 140, 74, 0.4);
+  transition: transform 0.2s;
+}
+
+.fab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #128c4a;
+  opacity: 0;
+  animation: ring 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.fab:hover {
+  transform: translateY(-2px);
+}
+
+.fab:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #128c4a;
+}
+
+.label {
+  display: none;
+  font-weight: 600;
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  70%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab::after {
+    animation: none;
+  }
+
+  .fab {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .fab {
+    right: 24px;
+    bottom: 24px;
+    padding: 0 20px 0 16px;
+  }
+
+  .label {
+    display: inline;
+  }
+}

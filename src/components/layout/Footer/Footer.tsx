@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SERVICES } from "@/lib/services/services";
 import { SOLUTIONS } from "@/lib/solutions/solutions";
 import { CONTACT, whatsappLink } from "@/lib/content/contact";
+import ContactIcon from "@/components/ui/ContactIcon";
 import styles from "./Footer.module.css";
 
 const COMPANY = [
@@ -21,8 +22,18 @@ export default function Footer() {
           <strong>Felix Isaack</strong>
           <p>Affordable full-stack software engineer building web apps, mobile apps, business systems and websites for clients worldwide.</p>
           <ul className={styles.contact}>
-            <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-            {wa && <li><a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>}
+            <li>
+              <a href={`mailto:${CONTACT.email}`}>
+                <ContactIcon name="mail" size={18} /> {CONTACT.email}
+              </a>
+            </li>
+            {wa && (
+              <li>
+                <a href={wa} target="_blank" rel="noopener noreferrer">
+                  <ContactIcon name="whatsapp" size={18} /> Chat on WhatsApp
+                </a>
+              </li>
+            )}
           </ul>
         </div>
 
@@ -42,7 +53,7 @@ export default function Footer() {
         </nav>
       </div>
       <div className={styles.legal}>
-        © {new Date().getFullYear()} Felix Isaack. Prices in USD. Based in Kenya, working worldwide.
+        © {new Date().getFullYear()} Felix Isaack. Quotes in USD. Based in Kenya, working worldwide.
       </div>
     </footer>
   );

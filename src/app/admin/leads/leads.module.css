@@ -186,3 +186,13 @@
   background: #fee2e2;
   color: #991b1b;
 }
+
+
+.phone {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.phone a {
+  color: inherit;
+}

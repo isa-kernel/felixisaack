@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,7 +6,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/schema/JsonLd";
 import SolutionIcon from "@/components/solutions/SolutionIcon";
 import {
-  SOLUTIONS, LAST_UPDATED, PRICING_NOTE, formatUSD, getMany, getRelated, getSolution,
+  SOLUTIONS, LAST_UPDATED, PRICING_NOTE, getMany, getRelated, getSolution,
 } from "@/lib/solutions/solutions";
 import { SITE_URL, breadcrumbSchema, faqSchema, serviceSchema, solutionUrl } from "@/lib/solutions/schema";
 import styles from "../solution.module.css";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = getSolution(slug);
   if (!s) return {};
-  const title = `${s.name} | From ${formatUSD(s.startingPrice)} | Felix Isaack`;
+  const title = `${s.name} | Affordable Fixed Quote | Felix Isaack`;
   return {
     title,
     description: s.answer.slice(0, 158),
@@ -152,8 +153,7 @@ export default async function SolutionPage({ params }: Props) {
             <table className={styles.table}>
               <tbody>
                 <tr><th scope="row">Best for</th><td>{s.bestFor}</td></tr>
-                <tr><th scope="row">Starting price</th><td>{formatUSD(s.startingPrice)} USD</td></tr>
-                <tr><th scope="row">Typical timeline</th><td>{s.timeline}</td></tr>
+                <tr><th scope="row">Quote</th><td>Free discovery call, then a written fixed quote</td></tr>
                 <tr><th scope="row">Technology</th><td>{s.stack.join(", ")}</td></tr>
                 <tr><th scope="row">Pricing model</th><td>{PRICING_NOTE}</td></tr>
                 <tr><th scope="row">Delivery</th><td>Remote, worldwide, weekly milestones</td></tr>
@@ -217,11 +217,11 @@ export default async function SolutionPage({ params }: Props) {
         </section>
 
         <section aria-labelledby="cost-h">
-          <h2 id="cost-h" className={styles.h2}>How much does it cost and how long does it take?</h2>
+          <h2 id="cost-h" className={styles.h2}>How much does it cost?</h2>
           <p className={styles.prose}>
-            A {lower} from Felix Isaack starts at {formatUSD(s.startingPrice)} and typically takes {s.timeline}. The
-            final price depends on the number of features, integrations and user roles. You get a fixed quote in
-            writing after a free discovery call, so there are no surprise costs.
+            A {lower} from Felix Isaack is priced to fit your budget. The final price depends on the number of
+            features, integrations and user roles, so tell me your budget and I will scope the project to match it.
+            You get a fixed quote in writing after a free discovery call, so there are no surprise costs.
           </p>
         </section>
 
@@ -258,7 +258,7 @@ export default async function SolutionPage({ params }: Props) {
       </div>
 
       <div className={styles.sticky}>
-        <Link href={contactHref}>Get a fixed quote · from {formatUSD(s.startingPrice)}</Link>
+        <Link href={contactHref}>Get a free quote</Link>
       </div>
     </main>
   );

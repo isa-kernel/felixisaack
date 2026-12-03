@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ import { SERVICES, PROCESS, getService, getServices } from "@/lib/services/servi
 import { servicePageSchema, serviceUrl } from "@/lib/services/schema";
 import { crumbsSchema, type Crumb } from "@/lib/content/schema";
 import { faqSchema } from "@/lib/solutions/schema";
-import { LAST_UPDATED, PRICING_NOTE, formatUSD, getMany } from "@/lib/solutions/solutions";
+import { LAST_UPDATED, PRICING_NOTE, getMany } from "@/lib/solutions/solutions";
 import { formatDate } from "@/lib/content/utils";
 import styles from "@/styles/content.module.css";
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  const title = `${s.name} | From ${formatUSD(s.startingPrice)} | Felix Isaack`;
+  const title = `${s.name} | Affordable Fixed Quote | Felix Isaack`;
   return {
     title,
     description: s.answer.slice(0, 158),
@@ -72,7 +73,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <div className={styles.visual} aria-hidden="true">
             <ServiceIcon name={s.icon} size={64} />
-            <span>From {formatUSD(s.startingPrice)} · {s.timeline}</span>
+            <span>Free custom quote</span>
           </div>
         </header>
 
@@ -82,8 +83,7 @@ export default async function ServicePage({ params }: Props) {
             <table className={`${styles.table} ${styles.glance}`}>
               <tbody>
                 <tr><th scope="row">Best for</th><td>{s.bestFor}</td></tr>
-                <tr><th scope="row">Starting price</th><td>{formatUSD(s.startingPrice)} USD. {s.priceNote}.</td></tr>
-                <tr><th scope="row">Typical timeline</th><td>{s.timeline}</td></tr>
+                <tr><th scope="row">Pricing</th><td>Tailored to your budget. {s.priceNote}.</td></tr>
                 <tr><th scope="row">Technology</th><td>{s.stack.join(", ")}</td></tr>
                 <tr><th scope="row">Pricing model</th><td>{PRICING_NOTE}</td></tr>
                 <tr><th scope="row">Delivery</th><td>Remote, worldwide, weekly milestones</td></tr>
@@ -117,7 +117,7 @@ export default async function ServicePage({ params }: Props) {
               {fit.map((f) => (
                 <li key={f.slug}>
                   <Link href={`/solutions/${f.slug}`} style={{ ["--accent" as string]: f.accent }}>
-                    <SolutionIcon name={f.icon} size={18} /> {f.name}, from {formatUSD(f.startingPrice)}
+                    <SolutionIcon name={f.icon} size={18} /> {f.name}
                   </Link>
                 </li>
               ))}
@@ -135,11 +135,11 @@ export default async function ServicePage({ params }: Props) {
         </section>
 
         <section aria-labelledby="cost-h">
-          <h2 id="cost-h" className={styles.h2}>How much does it cost and how long does it take?</h2>
+          <h2 id="cost-h" className={styles.h2}>How much does it cost?</h2>
           <p className={styles.prose}>
-            {s.name} from Felix Isaack starts at {formatUSD(s.startingPrice)} and typically takes {s.timeline}. The
-            final price depends on the number of features, integrations and user roles. You get a fixed quote in
-            writing after a free discovery call, so there are no surprise costs.
+            {s.name} from Felix Isaack is priced to fit your budget. The final price depends on the number of
+            features, integrations and user roles, so tell me your budget and I will scope the project to match it.
+            You get a fixed quote in writing after a free discovery call, so there are no surprise costs.
           </p>
         </section>
 

@@ -1,16 +1,14 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/schema/JsonLd";
 import SolutionIcon from "@/components/solutions/SolutionIcon";
-import { SOLUTIONS, LAST_UPDATED, PRICING_NOTE, formatUSD, type Solution } from "@/lib/solutions/solutions";
+import { SOLUTIONS, LAST_UPDATED, PRICING_NOTE, type Solution } from "@/lib/solutions/solutions";
 import { SITE_URL, breadcrumbSchema, faqSchema, itemListSchema } from "@/lib/solutions/schema";
 import styles from "./page.module.css";
 
-const minPrice = formatUSD(Math.min(...SOLUTIONS.map((s) => s.startingPrice)));
-const systemsMin = formatUSD(Math.min(...SOLUTIONS.filter((s) => s.group === "systems").map((s) => s.startingPrice)));
-
 const TITLE = "Affordable Custom Software & Website Development | CRM, ERP, POS, E-commerce";
-const DESCRIPTION = `Affordable custom CRM, ERP, HR, inventory and POS software plus e-commerce, car dealer, church and restaurant websites. Built by Felix Isaack for clients worldwide, from ${minPrice}.`;
+const DESCRIPTION = "Affordable custom CRM, ERP, HR, inventory and POS software plus e-commerce, car dealer, church and restaurant websites. Built by Felix Isaack for clients worldwide, with fixed quotes tailored to your budget.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -37,7 +35,7 @@ const FAQS = [
   },
   {
     question: "How much does custom software cost?",
-    answer: `Industry websites start from ${minPrice} and custom business systems from ${systemsMin}. ${PRICING_NOTE}.`,
+    answer: `Every project has an affordable fixed quote tailored to your budget. Websites and small systems cost far less than large platforms like an ERP. ${PRICING_NOTE}.`,
   },
 ];
 
@@ -65,7 +63,7 @@ export default function SolutionsPage() {
           <p className={styles.answer}>
             I am Felix Isaack, a full-stack software engineer who builds custom business systems (CRM, ERP, HR,
             inventory and point of sale) and fast websites for e-commerce stores, car dealers, churches and
-            restaurants. Projects start from {minPrice}, launch in 2 weeks to 5 months, and come with a fixed quote.
+            restaurants. Every project is affordable, tailored to your budget and comes with a fixed quote.
           </p>
           <div className={styles.actions}>
             <Link href="/contact" className={styles.primary}>Get a fixed quote</Link>
@@ -115,7 +113,7 @@ function Card({ s }: { s: Solution }) {
         <span className={styles.icon}><SolutionIcon name={s.icon} size={26} /></span>
         <h3 className={styles.cardTitle}>{s.name}</h3>
         <p className={styles.cardText}>{s.summary}</p>
-        <span className={styles.meta}>From {formatUSD(s.startingPrice)} · {s.timeline}</span>
+        <span className={styles.meta}>Free custom quote</span>
         <span className={styles.more}>View solution →</span>
       </Link>
     </li>

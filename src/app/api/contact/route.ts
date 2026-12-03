@@ -17,18 +17,23 @@ export async function POST(req: Request) {
 
   const name = clean(body.name, 100);
   const email = clean(body.email, 200);
+  const phone = clean(body.phone, 30);
   const topic = clean(body.topic, 100) || "other";
   const budget = clean(body.budget, 60) || "Not sure yet";
   const message = clean(body.message, 4000);
 
   if (name.length < 2) return fail("Please enter your name.", 422);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.", 422);
+  const digits = phone.replace(/\D/g, "");
+  if (phone && (digits.length < 7 || digits.length > 15)) {
+    return fail("Please enter a valid phone number with your country code, e.g. +254 712 345 678.", 422);
+  }
   if (message.length < 10) return fail("Please tell me a little more about your project.", 422);
 
   // 1. Save first. The database is the source of truth.
   let saved = false;
   try {
-    await prisma.lead.create({ data: { name, email, topic, budget, message } });
+    await prisma.lead.create({ data: { name, email, phone, topic, budget, message } });
     saved = true;
   } catch (err) {
     console.error("[contact] save failed", err);
@@ -48,7 +53,7 @@ export async function POST(req: Request) {
           to: [to],
           reply_to: email,
           subject: `New lead: ${topic} from ${name}`,
-          text: `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\nBudget: ${budget}\n\n${message}`,
+          text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "not given"}\nTopic: ${topic}\nBudget: ${budget}\n\n${message}`,
         }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}`);

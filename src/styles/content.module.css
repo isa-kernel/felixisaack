@@ -834,3 +834,42 @@ textarea.input {
   color: var(--accent);
   font-weight: 500;
 }
+
+/* contact channels with icons */
+.channel {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.channelIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.channelWa .channelIcon {
+  color: #16a34a;
+  background: rgba(37, 211, 102, 0.14);
+}
+
+.channelText {
+  min-width: 0;
+}
+
+.channelText strong,
+.channelText span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}

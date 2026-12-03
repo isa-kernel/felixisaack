@@ -1,3 +1,4 @@
+
 import { SOLUTIONS } from "@/lib/solutions/solutions";
 import { ORG_ID, PERSON_ID, SAME_AS, SITE_URL, SKILLS, personSchema, websiteSchema } from "./identity";
 
@@ -13,7 +14,7 @@ const businessSchema = {
   areaServed: "Worldwide",
   availableLanguage: ["English", "Swahili"],
   address: { "@type": "PostalAddress", addressCountry: "KE" },
-  priceRange: "$500 - $3,500+",
+  priceRange: "$",
   knowsAbout: SKILLS,
   serviceType: [
     "Custom Software Development",
@@ -32,8 +33,6 @@ const businessSchema = {
     name: "Software solutions and websites",
     itemListElement: SOLUTIONS.map((s) => ({
       "@type": "Offer",
-      priceCurrency: "USD",
-      price: s.startingPrice,
       itemOffered: {
         "@type": "Service",
         name: s.name,

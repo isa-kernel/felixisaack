@@ -3,17 +3,18 @@ import JsonLd from "@/components/schema/JsonLd";
 import Breadcrumbs from "@/components/content/Breadcrumbs";
 import FaqList from "@/components/content/FaqList";
 import ContactForm from "@/components/forms/ContactForm";
+import ContactIcon from "@/components/ui/ContactIcon";
 import { CONTACT, whatsappLink } from "@/lib/content/contact";
 import { contactPageSchema, crumbsSchema, type Crumb } from "@/lib/content/schema";
 import { faqSchema } from "@/lib/solutions/schema";
 import { SOLUTIONS } from "@/lib/solutions/solutions";
+import { SERVICES } from "@/lib/services/services";
 import { SITE_URL } from "@/lib/schema/identity";
 import styles from "@/styles/content.module.css";
-import { SERVICES } from "@/lib/services/services";
 
 const TITLE = "Contact Felix Isaack | Get a Fixed Quote for Software or a Website";
 const DESCRIPTION =
-  "Contact software engineer Felix Isaack to discuss a web app, mobile app, business system or website. Replies within 24 hours with a fixed quote.";
+  "Contact software engineer Felix Isaack to discuss a web app, mobile app, business system or website. Replies within 24 hours with an affordable fixed quote.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,7 +27,12 @@ const FAQS = [
   {
     question: "How do I start a project with Felix Isaack?",
     answer:
-      "Send the form on this page with a short description of what you want. I reply within 24 hours, we hold a short discovery call, and you receive a fixed quote and timeline in writing.",
+      "Send the form on this page with a short description of what you want. I reply within 24 hours, we hold a short discovery call, and you receive a fixed quote in writing.",
+  },
+  {
+    question: "I have a small budget. Can you still help?",
+    answer:
+      "Yes. Tell me your budget in the form and I will suggest the simplest version that fits it, such as a focused first release with more features added later. Starting small is often the smartest way to begin.",
   },
   {
     question: "Do you work with clients in other countries and time zones?",
@@ -69,7 +75,7 @@ export default async function ContactPage({ searchParams }: Props) {
           <p className={styles.answer}>
             Contact Felix Isaack, a full-stack software engineer, to discuss a website, web app, mobile app or
             business system. Send the form, email or WhatsApp, and expect a reply {CONTACT.replyTime} with questions
-            or a fixed quote. I work remotely with clients worldwide from {CONTACT.timezone}.
+            or an affordable fixed quote. I work remotely with clients worldwide from {CONTACT.timezone}.
           </p>
         </header>
 
@@ -78,22 +84,34 @@ export default async function ContactPage({ searchParams }: Props) {
 
           <aside className={styles.channels} aria-label="Other ways to reach me">
             <a className={styles.channel} href={`mailto:${CONTACT.email}`}>
-              <strong>Email</strong>
-              <span>{CONTACT.email}</span>
+              <span className={styles.channelIcon}><ContactIcon name="mail" /></span>
+              <span className={styles.channelText}>
+                <strong>Email</strong>
+                <span>{CONTACT.email}</span>
+              </span>
             </a>
             {wa && (
-              <a className={styles.channel} href={wa} target="_blank" rel="noopener noreferrer">
-                <strong>WhatsApp</strong>
-                <span>Chat directly, replies within the day</span>
+              <a className={`${styles.channel} ${styles.channelWa}`} href={wa} target="_blank" rel="noopener noreferrer">
+                <span className={styles.channelIcon}><ContactIcon name="whatsapp" /></span>
+                <span className={styles.channelText}>
+                  <strong>WhatsApp</strong>
+                  <span>Chat directly, replies within the day</span>
+                </span>
               </a>
             )}
             <div className={styles.channel}>
-              <strong>Response time</strong>
-              <span>{CONTACT.replyTime}, Monday to Saturday</span>
+              <span className={styles.channelIcon}><ContactIcon name="clock" /></span>
+              <span className={styles.channelText}>
+                <strong>Response time</strong>
+                <span>{CONTACT.replyTime}, Monday to Saturday</span>
+              </span>
             </div>
             <div className={styles.channel}>
-              <strong>Working hours</strong>
-              <span>{CONTACT.timezone}, flexible for overlap with your time zone</span>
+              <span className={styles.channelIcon}><ContactIcon name="globe" /></span>
+              <span className={styles.channelText}>
+                <strong>Working hours</strong>
+                <span>{CONTACT.timezone}, flexible for overlap with your time zone</span>
+              </span>
             </div>
           </aside>
         </div>
@@ -103,7 +121,7 @@ export default async function ContactPage({ searchParams }: Props) {
           <ol className={styles.steps}>
             <li>I read your message and reply within 24 hours with any questions.</li>
             <li>We hold a short discovery call to agree scope and priorities.</li>
-            <li>You receive a fixed quote and timeline in writing.</li>
+            <li>You receive a fixed quote in writing, tailored to your budget.</li>
             <li>We start, and you see working progress every week.</li>
           </ol>
         </section>

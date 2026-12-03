@@ -19,8 +19,8 @@ export function servicePageSchema(s: Service) {
     dateModified: LAST_UPDATED,
     offers: {
       "@type": "Offer",
-      priceCurrency: "USD",
-      priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: s.startingPrice },
+      description: "Free custom quote. Fixed price tailored to your budget.",
+      url: `${SITE_URL}/contact?topic=${s.slug}`,
       availability: "https://schema.org/InStock",
     },
   };

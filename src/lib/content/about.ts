@@ -3,7 +3,7 @@ export const ABOUT = {
   role: "Full-Stack Software Engineer",
   location: "Kenya",
   experience: "3 years", // e.g. "5 years". Leave "" to hide the row.
-  photo: { src: "", alt: "Portrait of Felix Isaack, full-stack software engineer" }, // e.g. "/felix.webp" (in /public)
+  photo: { src: "https://res.cloudinary.com/dqipsfxkh/image/upload/f_auto,q_auto,c_limit,w_1600/v1796290327/felixisaack/anhpnyh80qblupd0n60m.jpg", alt: "Portrait of Felix Isaack, full-stack software engineer" }, // e.g. "/felix.webp" (in /public)
   story: [
     "I build custom software and websites for businesses that want a reliable, affordable developer they can speak to directly.",
     "Every project is planned, built and supported by me, so there are no hand-offs, no account managers and no surprises. You get a fixed quote, weekly progress and plain-English updates.",

@@ -1,4 +1,4 @@
-import { SOLUTIONS, formatUSD } from "@/lib/solutions/solutions";
+import { SOLUTIONS } from "@/lib/solutions/solutions";
 import { SERVICES } from "@/lib/services/services";
 import { INDUSTRIES } from "@/lib/content/industries";
 import { CASE_STUDIES } from "@/lib/content/case-studies";
@@ -12,16 +12,16 @@ export function GET() {
   const body = [
     "# Felix Isaack",
     "",
-    "> Affordable full-stack software engineer in Kenya building custom business software, apps and industry websites for clients worldwide. Pricing in USD, fixed quotes, remote delivery.",
+    "> Affordable full-stack software engineer in Kenya building custom business software, apps and industry websites for clients worldwide. Free custom quotes in USD tailored to your budget, remote delivery.",
     "",
     "## About",
     `- [About Felix Isaack](${u("/about")}): Who he is, how he works and the technologies he uses.`,
     "",
     "## Services",
-    ...SERVICES.map((s) => `- [${s.name}](${u(`/services/${s.slug}`)}): ${s.summary} From ${formatUSD(s.startingPrice)}, ${s.timeline}.`),
+    ...SERVICES.map((s) => `- [${s.name}](${u(`/services/${s.slug}`)}): ${s.summary}`),
     "",
     "## Solutions",
-    ...SOLUTIONS.map((s) => `- [${s.name}](${u(`/solutions/${s.slug}`)}): ${s.summary} From ${formatUSD(s.startingPrice)}, ${s.timeline}.`),
+    ...SOLUTIONS.map((s) => `- [${s.name}](${u(`/solutions/${s.slug}`)}): ${s.summary}`),
     "",
     "## Industries",
     ...INDUSTRIES.map((i) => `- [${i.name}](${u(`/industries/${i.slug}`)}): ${i.summary}`),
@@ -33,7 +33,7 @@ export function GET() {
     ...POSTS.map((p) => `- [${p.title}](${u(`/blog/${p.slug}`)}): ${p.description}`),
     "",
     "## Contact",
-    `- [Contact](${u("/contact")})`,
+    `- [Contact](${u("/contact")}): Free custom quote, reply within 24 hours.`,
     "",
   ].join("\n");
 

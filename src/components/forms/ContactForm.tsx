@@ -5,7 +5,7 @@ import styles from "@/styles/content.module.css";
 
 type Topic = { value: string; label: string };
 
-const BUDGETS = ["Under $500", "$500 to $1,500", "$1,500 to $5,000", "$5,000 or more", "Not sure yet"];
+const BUDGETS = ["Under $500", "$500 to $1,000", "$1,000 to $2,500", "$2,500 or more", "Not sure yet"];
 
 export default function ContactForm({ topics, defaultTopic }: { topics: Topic[]; defaultTopic: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -44,7 +44,7 @@ export default function ContactForm({ topics, defaultTopic }: { topics: Topic[];
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate={false} aria-describedby="form-status">
+    <form className={styles.form} onSubmit={onSubmit} aria-describedby="form-status">
       <div className={styles.row}>
         <div className={styles.field}>
           <label htmlFor="name">Your name</label>
@@ -58,17 +58,36 @@ export default function ContactForm({ topics, defaultTopic }: { topics: Topic[];
 
       <div className={styles.row}>
         <div className={styles.field}>
-          <label htmlFor="topic">What do you need?</label>
-          <select id="topic" name="topic" className={styles.input} defaultValue={defaultTopic}>
-            {topics.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
-          </select>
+          <label htmlFor="phone">Phone or WhatsApp (optional)</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            className={styles.input}
+            maxLength={30}
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="+1 555 123 4567"
+            pattern="^\+?[0-9\s().\-]{7,24}$"
+            title="Include your country code, for example +254 712 345 678"
+            aria-describedby="phone-hint"
+          />
+          <small id="phone-hint" className={styles.hint}>Include your country code, e.g. +254 or +1.</small>
         </div>
         <div className={styles.field}>
-          <label htmlFor="budget">Budget (USD)</label>
-          <select id="budget" name="budget" className={styles.input} defaultValue="Not sure yet">
+          <label htmlFor="budget">Your budget (USD)</label>
+          <select id="budget" name="budget" className={styles.input} defaultValue="Not sure yet" aria-describedby="budget-hint">
             {BUDGETS.map((b) => <option key={b}>{b}</option>)}
           </select>
+          <small id="budget-hint" className={styles.hint}>Tell me your budget and I will scope the project to fit it.</small>
         </div>
+      </div>
+
+      <div className={styles.field}>
+        <label htmlFor="topic">What do you need?</label>
+        <select id="topic" name="topic" className={styles.input} defaultValue={defaultTopic}>
+          {topics.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+        </select>
       </div>
 
       <div className={styles.field}>

@@ -4,6 +4,7 @@ import "./globals.css";
 import JsonLd from "@/components/schema/JsonLd";
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import { organizationSchema } from "@/lib/schema/organization";
 import { SITE_URL } from "@/lib/schema/identity";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <div id="content" tabIndex={-1} style={{ outline: "none" }}>{children}</div>
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

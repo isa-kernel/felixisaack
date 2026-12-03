@@ -1,18 +1,21 @@
 import createMDX from "@next/mdx";
+import type { NextConfig } from "next";
 
 const withMDX = createMDX({
   extension: /\.mdx?$/,
 });
 
-const nextConfig = {
-  pageExtensions: [
-    "js",
-    "jsx",
-    "ts",
-    "tsx",
-    "md",
-    "mdx",
-  ],
+const nextConfig: NextConfig = {
+  pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
+
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
+    ],
+  },
 };
 
 export default withMDX(nextConfig);

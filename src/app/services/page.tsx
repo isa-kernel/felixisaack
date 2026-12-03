@@ -8,14 +8,14 @@ import ServiceIcon from "@/components/services/ServiceIcon";
 import { SERVICES } from "@/lib/services/services";
 import { collectionPageSchema, crumbsSchema, type Crumb } from "@/lib/content/schema";
 import { faqSchema } from "@/lib/solutions/schema";
-import { formatUSD, LAST_UPDATED } from "@/lib/solutions/solutions";
+import { LAST_UPDATED } from "@/lib/solutions/solutions";
 import { formatDate } from "@/lib/content/utils";
 import { SITE_URL } from "@/lib/schema/identity";
 import styles from "@/styles/content.module.css";
 
-const minPrice = formatUSD(Math.min(...SERVICES.map((s) => s.startingPrice)));
 const TITLE = "Software Development Services | Web, Mobile, Desktop, MVP and Consulting";
-const DESCRIPTION = `Affordable web app, mobile app, desktop app and MVP development plus software consulting by Felix Isaack. Fixed quotes from ${minPrice}, remote delivery worldwide.`;
+const DESCRIPTION =
+  "Affordable web app, mobile app, desktop app and MVP development plus software consulting by Felix Isaack. Fixed quotes tailored to your budget, remote delivery worldwide.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -37,7 +37,8 @@ const FAQS = [
   },
   {
     question: "How much do your services cost?",
-    answer: `Starting prices are ${SERVICES.map((s) => `${s.name.toLowerCase()} from ${formatUSD(s.startingPrice)}`).join(", ")}. Every project has a fixed quote in writing.`,
+    answer:
+      "Every service has an affordable fixed quote tailored to your scope and budget. Consulting and small websites cost the least, while larger systems cost more because they take longer to build. Share your budget on the contact page and I will tell you what is possible.",
   },
   {
     question: "Do you work with clients outside Kenya?",
@@ -71,11 +72,11 @@ export default function ServicesPage() {
           <h1 className={styles.title}>Affordable software development, from idea to launch</h1>
           <p className={styles.answer}>
             I am Felix Isaack, a full-stack software engineer. I build web applications, mobile apps, desktop
-            software and MVPs, and I give clear consulting before you spend. Services start from {minPrice}, come with
-            a fixed quote and are delivered remotely worldwide.
+            software and MVPs, and I give clear consulting before you spend. Every project has an affordable fixed
+            quote tailored to your budget and is delivered remotely worldwide.
           </p>
           <div className={styles.actions}>
-            <Link href="/contact" className={styles.primary}>Get a fixed quote</Link>
+            <Link href="/contact" className={styles.primary}>Get a free quote</Link>
             <a href="#compare" className={styles.secondary}>Compare services</a>
           </div>
           <p className={styles.byline}>
@@ -92,7 +93,7 @@ export default function ServicesPage() {
                   <span className={styles.iconBox}><ServiceIcon name={s.icon} size={26} /></span>
                   <h3 className={styles.cardTitle}>{s.name}</h3>
                   <p className={styles.cardText}>{s.summary}</p>
-                  <span className={styles.meta}>From {formatUSD(s.startingPrice)} · {s.timeline}</span>
+                  <span className={styles.meta}>Free custom quote</span>
                   <span className={styles.more}>View service →</span>
                 </Link>
               </li>
@@ -108,8 +109,7 @@ export default function ServicesPage() {
                 <tr>
                   <th scope="col">Service</th>
                   <th scope="col">Best for</th>
-                  <th scope="col">From</th>
-                  <th scope="col">Timeline</th>
+                  <th scope="col">Main technology</th>
                 </tr>
               </thead>
               <tbody>
@@ -117,23 +117,22 @@ export default function ServicesPage() {
                   <tr key={s.slug}>
                     <th scope="row"><Link href={`/services/${s.slug}`}>{s.name}</Link></th>
                     <td>{s.bestFor}</td>
-                    <td>{formatUSD(s.startingPrice)}</td>
-                    <td>{s.timeline}</td>
+                    <td>{s.stack.slice(0, 3).join(", ")}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className={styles.note}>
-            Need CRM, ERP, POS or an industry website? See the ready-made <Link href="/solutions">solutions</Link>, which
-            start from lower prices because the foundations are reusable.
+            Need CRM, ERP, POS or an industry website? See the ready-made <Link href="/solutions">solutions</Link>,
+            which cost less because the foundations are reusable.
           </p>
         </section>
 
         <FaqList faqs={FAQS} />
         <CtaBand
           title="Not sure which service you need?"
-          text="Tell me your goal. I will recommend the simplest option and quote it in writing."
+          text="Tell me your goal and your budget. I will recommend the simplest option and quote it in writing."
           href="/contact?topic=custom-software-consulting"
         />
       </div>

@@ -1,4 +1,4 @@
-import { formatUSD, getSolution, type Faq, type IconName } from "@/lib/solutions/solutions";
+import type { Faq, IconName } from "@/lib/solutions/solutions";
 
 export type Industry = {
   slug: string;
@@ -179,12 +179,9 @@ const RAW: Raw[] = [
   },
 ];
 
-export const INDUSTRIES: Industry[] = RAW.map(({ lead, delivers, ...i }) => {
-  const min = Math.min(...i.solutions.map((s) => getSolution(s.slug)?.startingPrice ?? Infinity));
-  return {
-    ...i,
-    answer: `${lead} Felix Isaack builds ${delivers} for ${i.name.toLowerCase()} businesses worldwide, starting from ${formatUSD(min)}.`,
-  };
-});
+export const INDUSTRIES: Industry[] = RAW.map(({ lead, delivers, ...i }) => ({
+  ...i,
+  answer: `${lead} Felix Isaack builds ${delivers} for ${i.name.toLowerCase()} businesses worldwide, with affordable fixed quotes tailored to your budget.`,
+}));
 
 export const getIndustry = (slug: string) => INDUSTRIES.find((i) => i.slug === slug);

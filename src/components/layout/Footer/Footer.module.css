@@ -100,3 +100,22 @@
     grid-column: auto;
   }
 }
+
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.contact svg {
+  flex: none;
+  color: var(--color-primary, #4f46e5);
+}
+
+.contact li:nth-child(2) svg {
+  color: #16a34a;
+}
